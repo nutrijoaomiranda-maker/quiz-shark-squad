@@ -3,192 +3,522 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Por que você não consegue manter a alimentação? | Shark Squad</title>
+<title>Shark Quest | Shark Squad</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@400;700;800&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy: #0A1628;
+  --navy2: #0D1E38;
+  --blue: #0066FF;
+  --blue2: #004DCC;
+  --cyan: #00CFFF;
+  --white: #FFFFFF;
+  --yellow: #FFD700;
+  --green: #00FF88;
+  --red: #FF4455;
+  --gray: rgba(255,255,255,0.5);
+  --pixel: 'Press Start 2P', monospace;
+  --sans: 'Montserrat', sans-serif;
+}
 
-  body {
-    font-family: 'Montserrat', sans-serif;
-    background: #0A1628;
-    color: #FFFFFF;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  .container {
-    max-width: 560px;
-    width: 100%;
-  }
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-  .brand {
-    text-align: center;
-    margin-bottom: 32px;
-    letter-spacing: 2px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0066FF;
-  }
+/* STARS BACKGROUND */
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
 
-  .card {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 16px;
-    padding: 40px 32px;
-  }
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--d, 3s) ease-in-out infinite;
+}
 
-  .progress-wrap {
-    margin-bottom: 28px;
-  }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
 
-  .progress-label {
-    font-size: 13px;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 8px;
-  }
+/* WRAPPER */
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  padding: 0 16px 60px;
+}
 
-  .progress-bar {
-    height: 4px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 4px;
-    overflow: hidden;
-  }
+/* SCREEN: START */
+#screen-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 0;
+  text-align: center;
+}
 
-  .progress-fill {
-    height: 100%;
-    background: #0066FF;
-    transition: width 0.3s ease;
-  }
+.game-title {
+  font-family: var(--pixel);
+  font-size: clamp(18px, 5vw, 26px);
+  color: var(--cyan);
+  text-shadow: 0 0 20px rgba(0,207,255,0.6), 3px 3px 0 var(--blue2);
+  margin-bottom: 8px;
+  line-height: 1.4;
+  animation: pulse 2s ease-in-out infinite;
+}
 
-  h1 {
-    font-size: 28px;
-    font-weight: 800;
-    line-height: 1.3;
-    margin-bottom: 8px;
-  }
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(0,207,255,0.6), 3px 3px 0 var(--blue2); }
+  50% { text-shadow: 0 0 40px rgba(0,207,255,1), 3px 3px 0 var(--blue2); }
+}
 
-  .subtitle {
-    font-size: 15px;
-    color: rgba(255,255,255,0.6);
-    margin-bottom: 32px;
-    line-height: 1.6;
-  }
+.game-subtitle {
+  font-family: var(--pixel);
+  font-size: 9px;
+  color: var(--yellow);
+  margin-bottom: 32px;
+  letter-spacing: 1px;
+}
 
-  .question {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    line-height: 1.4;
-  }
+/* SHARK PIXEL ART */
+.shark-hero {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+  image-rendering: pixelated;
+  animation: floatShark 3s ease-in-out infinite;
+}
 
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
+@keyframes floatShark {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
 
-  .option-btn {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #FFFFFF;
-    text-align: left;
-    padding: 16px 20px;
-    border-radius: 10px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s ease;
-  }
+.shark-svg {
+  width: 100%;
+  height: 100%;
+}
 
-  .option-btn:hover {
-    background: rgba(0,102,255,0.12);
-    border-color: #0066FF;
-  }
+.start-desc {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.7;
+  max-width: 320px;
+  margin-bottom: 32px;
+}
 
-  .start-btn, .cta-btn {
-    background: #0066FF;
-    border: none;
-    color: #FFFFFF;
-    padding: 16px 32px;
-    border-radius: 10px;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    width: 100%;
-    transition: background 0.2s ease;
-  }
+.btn-start {
+  font-family: var(--pixel);
+  font-size: 12px;
+  background: var(--blue);
+  border: none;
+  color: white;
+  padding: 16px 32px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--blue2), 0 8px 24px rgba(0,102,255,0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 1px;
+  animation: btnBlink 1.5s ease-in-out infinite;
+}
 
-  .start-btn:hover, .cta-btn:hover {
-    background: #0052CC;
-  }
+@keyframes btnBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
 
-  .result-icon {
-    width: 64px;
-    height: 64px;
-    background: rgba(0,102,255,0.15);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    font-size: 28px;
-  }
+.btn-start:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue2), 0 4px 12px rgba(0,102,255,0.4); }
+.btn-start:active { transform: translateY(4px); box-shadow: none; }
 
-  .result-title {
-    font-size: 26px;
-    font-weight: 800;
-    text-align: center;
-    margin-bottom: 16px;
-  }
+/* SCREEN: MAP */
+#screen-map {
+  display: none;
+  padding: 24px 0;
+}
 
-  .result-desc {
-    font-size: 16px;
-    color: rgba(255,255,255,0.7);
-    line-height: 1.7;
-    text-align: center;
-    margin-bottom: 32px;
-  }
+.map-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
 
-  .footer-note {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 13px;
-    color: rgba(255,255,255,0.4);
-  }
+.map-title {
+  font-family: var(--pixel);
+  font-size: 10px;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
 
-  .whatsapp-link {
-    display: block;
-    text-align: center;
-    margin-top: 16px;
-    color: #0066FF;
-    font-size: 14px;
-    text-decoration: none;
-  }
+.map-progress {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--yellow);
+}
 
-  @media (max-width: 480px) {
-    .card { padding: 28px 20px; }
-    h1 { font-size: 24px; }
-    .question { font-size: 19px; }
-  }
+/* MAP CANVAS */
+.map-container {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #001830 0%, #0A1628 50%, #0D2040 100%);
+  border: 2px solid var(--blue);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 0 30px rgba(0,102,255,0.3);
+}
+
+canvas#mapCanvas {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+/* QUESTION CARD */
+.q-card {
+  background: var(--navy2);
+  border: 2px solid var(--blue);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 0 20px rgba(0,102,255,0.2);
+  animation: cardIn 0.3s ease both;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.q-num {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.q-text {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.opt-btn {
+  background: rgba(0,102,255,0.08);
+  border: 1.5px solid rgba(0,102,255,0.3);
+  border-radius: 8px;
+  color: var(--white);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 14px 16px;
+  text-align: left;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opt-btn:hover {
+  background: rgba(0,102,255,0.2);
+  border-color: var(--blue);
+  transform: translateX(4px);
+}
+
+.opt-btn:active { transform: translateX(2px); }
+
+.opt-icon {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--cyan);
+  min-width: 16px;
+}
+
+/* SCREEN: RESULT */
+#screen-result {
+  display: none;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.result-shark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  animation: celebrate 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes celebrate {
+  from { transform: rotate(-8deg) scale(1); }
+  to { transform: rotate(8deg) scale(1.1); }
+}
+
+.result-badge {
+  font-family: var(--pixel);
+  font-size: 8px;
+  color: var(--yellow);
+  background: rgba(255,215,0,0.1);
+  border: 1px solid var(--yellow);
+  border-radius: 4px;
+  padding: 6px 16px;
+  display: inline-block;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.result-title {
+  font-family: var(--pixel);
+  font-size: clamp(12px, 4vw, 16px);
+  color: var(--cyan);
+  margin-bottom: 20px;
+  line-height: 1.5;
+  text-shadow: 0 0 16px rgba(0,207,255,0.5);
+}
+
+.result-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.7;
+  max-width: 360px;
+  margin: 0 auto 28px;
+  background: rgba(0,102,255,0.08);
+  border: 1px solid rgba(0,102,255,0.2);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.btn-cta {
+  display: inline-block;
+  font-family: var(--pixel);
+  font-size: 10px;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 16px 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--blue2), 0 8px 24px rgba(0,102,255,0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-decoration: none;
+  letter-spacing: 1px;
+  line-height: 1.6;
+}
+
+.btn-cta:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--blue2); }
+
+.btn-retry {
+  display: block;
+  margin: 16px auto 0;
+  font-family: var(--pixel);
+  font-size: 8px;
+  background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: var(--gray);
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-retry:hover { border-color: var(--cyan); color: var(--cyan); }
+
+.brand-footer {
+  margin-top: 48px;
+  font-family: var(--pixel);
+  font-size: 7px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+/* PARTICLES */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 50%;
+  animation: particleFly 1s ease-out forwards;
+  z-index: 999;
+}
+
+@keyframes particleFly {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+}
+
+/* PROGRESS BAR */
+.prog-wrap {
+  margin-bottom: 16px;
+}
+
+.prog-label {
+  font-family: var(--pixel);
+  font-size: 7px;
+  color: var(--gray);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.prog-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.prog-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--cyan));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <div class="brand">SHARK SQUAD</div>
-  <div class="card" id="app"></div>
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<div class="wrap">
+
+  <!-- SCREEN: START -->
+  <div id="screen-start">
+    <div class="game-title">SHARK QUEST</div>
+    <div class="game-subtitle">BY SHARK SQUAD</div>
+
+    <div class="shark-hero">
+      <svg class="shark-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated">
+        <!-- Corpo principal -->
+        <rect x="4" y="12" width="20" height="10" fill="#0066FF"/>
+        <!-- Cabeça / focinho -->
+        <rect x="22" y="13" width="6" height="4" fill="#0066FF"/>
+        <rect x="26" y="14" width="4" height="2" fill="#004DCC"/>
+        <!-- Barriga -->
+        <rect x="6" y="17" width="16" height="4" fill="#00CFFF" opacity="0.5"/>
+        <!-- Barbatana dorsal -->
+        <rect x="10" y="8" width="4" height="4" fill="#0052CC"/>
+        <rect x="11" y="6" width="2" height="2" fill="#0052CC"/>
+        <!-- Barbatana cauda -->
+        <rect x="2" y="10" width="4" height="4" fill="#004DCC"/>
+        <rect x="0" y="8" width="4" height="2" fill="#004DCC"/>
+        <rect x="0" y="18" width="4" height="2" fill="#004DCC"/>
+        <rect x="2" y="16" width="4" height="4" fill="#004DCC"/>
+        <!-- Olho -->
+        <rect x="22" y="13" width="2" height="2" fill="white"/>
+        <rect x="23" y="13" width="1" height="1" fill="#001830"/>
+        <!-- Dentes -->
+        <rect x="24" y="17" width="2" height="2" fill="white"/>
+        <rect x="26" y="17" width="2" height="2" fill="white"/>
+        <!-- Brilho -->
+        <rect x="12" y="13" width="4" height="1" fill="white" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <p class="start-desc">Guie o tubarãozinho pelo mapa e descubra qual é o seu perfil alimentar. 8 perguntas. Resultado personalizado.</p>
+
+    <button class="btn-start" onclick="startGame()">▶ INICIAR JOGO</button>
+  </div>
+
+  <!-- SCREEN: MAP + QUESTION -->
+  <div id="screen-map">
+    <div class="map-header">
+      <div class="map-title">🗺 MAPA DA JORNADA</div>
+      <div class="map-progress" id="map-progress">ILHA 1 DE 8</div>
+    </div>
+
+    <div class="map-container">
+      <canvas id="mapCanvas" width="448" height="180"></canvas>
+    </div>
+
+    <div class="prog-wrap">
+      <div class="prog-label">
+        <span>PROGRESSO</span>
+        <span id="prog-count">0/8</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+
+    <div class="q-card" id="q-card">
+      <div class="q-num" id="q-num">ILHA 01</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN: RESULT -->
+  <div id="screen-result">
+    <div class="result-shark">
+      <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated;width:100%;height:100%">
+        <rect x="4" y="12" width="20" height="10" fill="#0066FF"/>
+        <rect x="22" y="13" width="6" height="4" fill="#0066FF"/>
+        <rect x="26" y="14" width="4" height="2" fill="#004DCC"/>
+        <rect x="6" y="17" width="16" height="4" fill="#00CFFF" opacity="0.5"/>
+        <rect x="10" y="8" width="4" height="4" fill="#0052CC"/>
+        <rect x="11" y="6" width="2" height="2" fill="#0052CC"/>
+        <rect x="2" y="10" width="4" height="4" fill="#004DCC"/>
+        <rect x="0" y="8" width="4" height="2" fill="#004DCC"/>
+        <rect x="0" y="18" width="4" height="2" fill="#004DCC"/>
+        <rect x="2" y="16" width="4" height="4" fill="#004DCC"/>
+        <rect x="22" y="13" width="2" height="2" fill="white"/>
+        <rect x="23" y="13" width="1" height="1" fill="#001830"/>
+        <rect x="24" y="17" width="2" height="2" fill="white"/>
+        <rect x="26" y="17" width="2" height="2" fill="white"/>
+        <!-- Estrelas ao redor -->
+        <rect x="0" y="2" width="2" height="2" fill="#FFD700"/>
+        <rect x="28" y="0" width="2" height="2" fill="#FFD700"/>
+        <rect x="14" y="0" width="2" height="2" fill="#FFD700"/>
+        <rect x="28" y="28" width="2" height="2" fill="#FFD700"/>
+        <rect x="0" y="28" width="2" height="2" fill="#FFD700"/>
+      </svg>
+    </div>
+
+    <div class="result-badge" id="result-badge">MISSÃO COMPLETA</div>
+    <div class="result-title" id="result-title"></div>
+    <div class="result-desc" id="result-desc"></div>
+
+    <a class="btn-cta" id="result-cta" href="#" target="_blank">
+      FALAR COM O<br>NUTRICIONISTA →
+    </a>
+
+    <button class="btn-retry" onclick="resetGame()">↩ JOGAR NOVAMENTE</button>
+  </div>
+
+  <div class="brand-footer">SHARK SQUAD · KEEP MOVING.</div>
+
 </div>
 
 <script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+
 const questions = [
   {
     q: "Como é sua rotina de trabalho?",
+    island: "TRABALHO",
     opts: [
       { t: "Trabalho o dia inteiro, mal tenho pausa", v: "rotina" },
       { t: "Trabalho mas consigo organizar horários", v: "leve" },
@@ -197,14 +527,16 @@ const questions = [
   },
   {
     q: "Quantas vezes por semana você improvisa uma refeição?",
+    island: "REFEIÇÕES",
     opts: [
       { t: "Quase todo dia", v: "improviso" },
-      { t: "2 a 3 vezes", v: "rotina" },
-      { t: "Raramente", v: "leve" }
+      { t: "2 a 3 vezes por semana", v: "rotina" },
+      { t: "Raramente acontece", v: "leve" }
     ]
   },
   {
     q: "Como está sua relação com o treino?",
+    island: "TREINO",
     opts: [
       { t: "Treino mas sinto que não evoluo", v: "esforco" },
       { t: "Treino quando dá tempo", v: "rotina" },
@@ -213,22 +545,25 @@ const questions = [
   },
   {
     q: "Quantas vezes você já tentou mudar a alimentação sozinho?",
+    island: "TENTATIVAS",
     opts: [
-      { t: "Perdi a conta", v: "recomeco" },
+      { t: "Perdi a conta de tantas vezes", v: "recomeco" },
       { t: "2 ou 3 vezes", v: "recomeco" },
       { t: "Essa seria minha primeira tentativa séria", v: "improviso" }
     ]
   },
   {
     q: "O que mais pesa na hora de comer mal?",
+    island: "GATILHOS",
     opts: [
       { t: "Ansiedade ou estresse do dia", v: "ansiedade" },
       { t: "Falta de tempo pra preparar algo", v: "improviso" },
-      { t: "Ambiente em casa ou trabalho", v: "ansiedade" }
+      { t: "Ambiente em casa ou no trabalho", v: "ansiedade" }
     ]
   },
   {
     q: "Como você se sente em relação ao seu corpo hoje?",
+    island: "CORPO",
     opts: [
       { t: "Treino mas não vejo resultado proporcional", v: "esforco" },
       { t: "Insatisfeito mas sem saber por onde começar", v: "improviso" },
@@ -237,14 +572,16 @@ const questions = [
   },
   {
     q: "Quando você falha numa segunda-feira, o que acontece?",
+    island: "RECAÍDA",
     opts: [
       { t: "Sinto que estraguei tudo e quero recomeçar do zero", v: "recomeco" },
-      { t: "Fico ansioso e como mais ainda", v: "ansiedade" },
+      { t: "Fico ansioso e acabo comendo mais ainda", v: "ansiedade" },
       { t: "Sigo em frente sem culpa", v: "leve" }
     ]
   },
   {
     q: "O que você mais busca agora?",
+    island: "OBJETIVO",
     opts: [
       { t: "Alguém que monte uma estratégia pra minha rotina", v: "rotina" },
       { t: "Entender por que não sustento mudanças", v: "recomeco" },
@@ -255,96 +592,379 @@ const questions = [
 
 const profiles = {
   rotina: {
-    name: "Perfil Rotina Corrida",
-    desc: "Sua vida não para. Trabalho, compromissos e pouco tempo sobrando. O problema não é falta de vontade — é que ninguém construiu uma estratégia alimentar feita pra esse ritmo.",
-    icon: "⏱"
+    name: "ROTINA\nCORRIDA",
+    desc: "Sua vida não para — e ninguém construiu uma alimentação que coubesse no seu ritmo real. O problema nunca foi falta de vontade. Foi falta de uma estratégia feita pra sua rotina.",
+    color: "#00CFFF"
   },
   improviso: {
-    name: "Perfil Improviso Crônico",
-    desc: "Você vive decidindo o que comer na hora. Sem planejamento, sem estrutura. Isso não é falta de disciplina — é ausência de um sistema que elimine a decisão constante.",
-    icon: "⚠"
+    name: "IMPROVISO\nCRÔNICO",
+    desc: "Você vive decidindo o que comer na hora. Sem planejamento, sem sistema. Isso não é falta de disciplina — é ausência de uma estrutura que elimine a decisão constante.",
+    color: "#FFD700"
   },
   recomeco: {
-    name: "Perfil Recomeço Eterno",
+    name: "RECOMEÇO\nETERNO",
     desc: "Você já tentou várias vezes e sempre volta pra estaca zero. O ciclo não quebra com mais força de vontade — quebra com uma estrutura que aguenta os dias ruins.",
-    icon: "↻"
+    color: "#FF6B6B"
   },
   ansiedade: {
-    name: "Perfil Ansiedade Alimentar",
-    desc: "Sua alimentação está conectada ao seu estado emocional. Isso é biologia, não fraqueza. Precisa de uma estratégia que não dependa do seu humor pra funcionar.",
-    icon: "◐"
+    name: "ANSIEDADE\nALIMENTAR",
+    desc: "Sua alimentação está conectada ao seu estado emocional. Isso é biologia, não fraqueza. Você precisa de uma estratégia que não dependa do seu humor pra funcionar.",
+    color: "#B388FF"
   },
   esforco: {
-    name: "Perfil Esforço Sem Direção",
-    desc: "Você treina, se dedica, mas o resultado não acompanha. O problema não é o treino — é que a alimentação não está sustentando o esforço que você já faz.",
-    icon: "↗"
+    name: "ESFORÇO SEM\nDIREÇÃO",
+    desc: "Você treina e se dedica, mas o resultado não acompanha. O problema não é o treino — é que a alimentação não está sustentando o esforço que você já faz.",
+    color: "#00FF88"
   },
   leve: {
-    name: "Perfil Estável",
-    desc: "Sua rotina já tem alguma organização. Mas todo processo evolui com ajuste fino e acompanhamento — é aí que profissionais entram pra destravar o próximo nível.",
-    icon: "✓"
+    name: "PERFIL\nESTÁVEL",
+    desc: "Sua rotina já tem alguma organização. O próximo nível vem do ajuste fino — alinhar o que já funciona com uma estratégia que destrava o resultado consistente.",
+    color: "#0066FF"
   }
 };
 
-let current = -1;
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+let current = 0;
 let scores = {};
-const WHATSAPP_NUMBER = "5521995289859";
+let sharkX = 0;
+let sharkTargetX = 0;
+let animFrame = null;
 
-function render() {
-  const app = document.getElementById('app');
+// ── MAP DRAWING ───────────────────────────────────────────────────────────────
 
-  if (current === -1) {
-    app.innerHTML = `
-      <h1>Por que você não consegue manter a alimentação?</h1>
-      <p class="subtitle">8 perguntas rápidas pra entender o que está te travando — e o que fazer a respeito.</p>
-      <button class="start-btn" onclick="startQuiz()">Começar diagnóstico</button>
-    `;
-    return;
+const ISLANDS = [
+  { x: 28,  y: 90, label: "1" },
+  { x: 76,  y: 55, label: "2" },
+  { x: 132, y: 100, label: "3" },
+  { x: 185, y: 50, label: "4" },
+  { x: 238, y: 95, label: "5" },
+  { x: 292, y: 48, label: "6" },
+  { x: 348, y: 92, label: "7" },
+  { x: 408, y: 55, label: "8" },
+];
+
+function drawMap(canvas, currentQ, sharkPx) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Ocean background
+  const grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, '#001030');
+  grad.addColorStop(1, '#0A1628');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Waves
+  ctx.strokeStyle = 'rgba(0,102,255,0.15)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 6; i++) {
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 4) {
+      const y = 30 + i * 28 + Math.sin((x + Date.now() * 0.001 * (i % 2 === 0 ? 1 : -1)) * 0.04) * 6;
+      i === 0 && x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      x !== 0 && ctx.lineTo(x, y);
+    }
+    if (i > 0) ctx.stroke();
   }
 
-  if (current < questions.length) {
-    const q = questions[current];
-    app.innerHTML = `
-      <div class="progress-wrap">
-        <div class="progress-label">Pergunta ${current + 1} de ${questions.length}</div>
-        <div class="progress-bar">
-          <div class="progress-fill" style="width: ${(current / questions.length) * 100}%"></div>
-        </div>
-      </div>
-      <div class="question">${q.q}</div>
-      <div class="options">
-        ${q.opts.map((o, i) => `<button class="option-btn" onclick="answer('${o.v}')">${o.t}</button>`).join('')}
-      </div>
-    `;
-  } else {
-    const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-    const top = sorted[0][0];
-    const profile = profiles[top];
-    const waMessage = encodeURIComponent(`Oi João! Fiz o quiz da Shark Squad e meu resultado foi: ${profile.name}. Quero entender como resolver isso.`);
+  // Path between islands
+  ctx.setLineDash([6, 6]);
+  ctx.strokeStyle = 'rgba(0,207,255,0.3)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ISLANDS.forEach((isl, i) => {
+    i === 0 ? ctx.moveTo(isl.x, isl.y) : ctx.lineTo(isl.x, isl.y);
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
 
-    app.innerHTML = `
-      <div class="result-icon">${profile.icon}</div>
-      <div class="result-title">${profile.name}</div>
-      <p class="result-desc">${profile.desc}</p>
-      <button class="cta-btn" onclick="window.open('https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}', '_blank')">Quero resolver isso →</button>
-      <a class="whatsapp-link" href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}">Falar no WhatsApp com João Miranda</a>
+  // Islands
+  ISLANDS.forEach((isl, i) => {
+    const done = i < currentQ;
+    const active = i === currentQ;
+
+    // Glow for active
+    if (active) {
+      const glow = ctx.createRadialGradient(isl.x, isl.y, 0, isl.x, isl.y, 28);
+      glow.addColorStop(0, 'rgba(0,207,255,0.4)');
+      glow.addColorStop(1, 'rgba(0,207,255,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(isl.x, isl.y, 28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Island circle
+    ctx.beginPath();
+    ctx.arc(isl.x, isl.y, done ? 14 : active ? 16 : 12, 0, Math.PI * 2);
+    ctx.fillStyle = done ? '#0066FF' : active ? '#00CFFF' : 'rgba(0,102,255,0.3)';
+    ctx.fill();
+    ctx.strokeStyle = done ? '#004DCC' : active ? 'white' : 'rgba(0,207,255,0.4)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Island label
+    ctx.fillStyle = done || active ? 'white' : 'rgba(255,255,255,0.4)';
+    ctx.font = `bold 9px 'Press Start 2P', monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(isl.label, isl.x, isl.y);
+
+    // Check for done
+    if (done) {
+      ctx.fillStyle = '#FFD700';
+      ctx.font = '10px sans-serif';
+      ctx.fillText('✓', isl.x, isl.y - 20);
+    }
+  });
+
+  // Shark
+  drawShark(ctx, sharkPx, ISLANDS[Math.min(currentQ, ISLANDS.length - 1)].y - 28);
+}
+
+function drawShark(ctx, x, y) {
+  const s = 1.4; // scale
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+
+  // Body
+  ctx.fillStyle = '#0066FF';
+  ctx.fillRect(-14, -6, 20, 12);
+
+  // Head
+  ctx.fillRect(6, -5, 8, 6);
+  ctx.fillStyle = '#004DCC';
+  ctx.fillRect(12, -4, 4, 4);
+
+  // Belly
+  ctx.fillStyle = 'rgba(0,207,255,0.5)';
+  ctx.fillRect(-12, 2, 16, 4);
+
+  // Dorsal fin
+  ctx.fillStyle = '#0052CC';
+  ctx.fillRect(-4, -10, 5, 4);
+  ctx.fillRect(-3, -12, 3, 2);
+
+  // Tail
+  ctx.fillStyle = '#004DCC';
+  ctx.fillRect(-18, -8, 6, 4);
+  ctx.fillRect(-20, -10, 4, 2);
+  ctx.fillRect(-18, 4, 6, 4);
+  ctx.fillRect(-20, 6, 4, 2);
+
+  // Eye
+  ctx.fillStyle = 'white';
+  ctx.fillRect(8, -4, 3, 3);
+  ctx.fillStyle = '#001830';
+  ctx.fillRect(9, -4, 1, 1);
+
+  // Teeth
+  ctx.fillStyle = 'white';
+  ctx.fillRect(12, 1, 2, 2);
+  ctx.fillRect(14, 1, 2, 2);
+
+  ctx.restore();
+}
+
+// ── ANIMATION ─────────────────────────────────────────────────────────────────
+
+function animateShark(canvas, targetX, targetY, onDone) {
+  let startX = sharkX;
+  let startTime = null;
+  const duration = 600;
+
+  function step(ts) {
+    if (!startTime) startTime = ts;
+    const t = Math.min((ts - startTime) / duration, 1);
+    const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+    sharkX = startX + (targetX - startX) * ease;
+    drawMap(canvas, current, sharkX);
+    if (t < 1) {
+      animFrame = requestAnimationFrame(step);
+    } else {
+      sharkX = targetX;
+      onDone && onDone();
+    }
+  }
+
+  animFrame = requestAnimationFrame(step);
+}
+
+// ── PARTICLES ─────────────────────────────────────────────────────────────────
+
+function spawnParticles(x, y) {
+  const colors = ['#0066FF', '#00CFFF', '#FFD700', '#00FF88'];
+  for (let i = 0; i < 12; i++) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    const size = 4 + Math.random() * 6;
+    el.style.cssText = `
+      width:${size}px; height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      left:${x}px; top:${y}px;
+      --dx:${(Math.random() - 0.5) * 120}px;
+      --dy:${(Math.random() - 0.5) * 120}px;
     `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1000);
   }
 }
 
-function startQuiz() {
+// ── GAME LOGIC ────────────────────────────────────────────────────────────────
+
+function startGame() {
+  document.getElementById('screen-start').style.display = 'none';
+  document.getElementById('screen-map').style.display = 'block';
   current = 0;
-  render();
+  scores = {};
+  sharkX = ISLANDS[0].x;
+
+  const canvas = document.getElementById('mapCanvas');
+  drawMap(canvas, 0, sharkX);
+  renderQuestion();
 }
 
-function answer(value) {
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('q-num').textContent = `ILHA ${String(current + 1).padStart(2, '0')} — ${q.island}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('map-progress').textContent = `ILHA ${current + 1} DE ${questions.length}`;
+  document.getElementById('prog-count').textContent = `${current}/${questions.length}`;
+  document.getElementById('prog-fill').style.width = `${(current / questions.length) * 100}%`;
+
+  const icons = ['A', 'B', 'C'];
+  const optsEl = document.getElementById('options');
+  optsEl.innerHTML = '';
+
+  // Re-animate card
+  const card = document.getElementById('q-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'cardIn 0.3s ease both';
+
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.innerHTML = `<span class="opt-icon">${icons[i]}</span>${opt.t}`;
+    btn.onclick = () => answer(opt.v, btn);
+    optsEl.appendChild(btn);
+  });
+}
+
+function answer(value, btn) {
+  // Disable all buttons
+  document.querySelectorAll('.opt-btn').forEach(b => {
+    b.style.pointerEvents = 'none';
+    b.style.opacity = b === btn ? '1' : '0.4';
+  });
+
+  btn.style.background = 'rgba(0,207,255,0.2)';
+  btn.style.borderColor = '#00CFFF';
+
   scores[value] = (scores[value] || 0) + 1;
-  current++;
-  render();
+
+  // Particles on button
+  const rect = btn.getBoundingClientRect();
+  spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+  const canvas = document.getElementById('mapCanvas');
+  const nextQ = current + 1;
+
+  if (nextQ < questions.length) {
+    const targetX = ISLANDS[nextQ].x;
+    setTimeout(() => {
+      animateShark(canvas, targetX, ISLANDS[nextQ].y - 28, () => {
+        current = nextQ;
+        renderQuestion();
+      });
+    }, 400);
+  } else {
+    // Last question
+    setTimeout(() => {
+      const finalX = ISLANDS[ISLANDS.length - 1].x + 40;
+      animateShark(canvas, finalX, 60, () => {
+        setTimeout(showResult, 500);
+      });
+    }, 400);
+  }
 }
 
-render();
-</script>
+function showResult() {
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const top = sorted[0][0];
+  const profile = profiles[top];
 
+  document.getElementById('screen-map').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+
+  document.getElementById('result-title').textContent = profile.name;
+  document.getElementById('result-title').style.color = profile.color;
+  document.getElementById('result-desc').textContent = profile.desc;
+
+  const msg = encodeURIComponent(`Olá João! Fiz o Shark Quest e meu perfil é: ${profile.name.replace('\n', ' ')}. Quero entender como resolver isso.`);
+  document.getElementById('result-cta').href = `https://wa.me/5521995289859?text=${msg}`;
+
+  // Prog bar full
+  document.getElementById('prog-fill').style.width = '100%';
+
+  // Celebrate particles
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      spawnParticles(
+        Math.random() * window.innerWidth,
+        Math.random() * window.innerHeight * 0.5
+      );
+    }, i * 200);
+  }
+}
+
+function resetGame() {
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-map').style.display = 'none';
+  document.getElementById('screen-start').style.display = 'flex';
+  current = 0;
+  scores = {};
+  sharkX = ISLANDS[0].x;
+}
+
+// ── STARS ─────────────────────────────────────────────────────────────────────
+
+function initStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2 + 1;
+    star.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      top:${Math.random() * 100}%;
+      --d:${2 + Math.random() * 4}s;
+      animation-delay:${Math.random() * 4}s;
+    `;
+    container.appendChild(star);
+  }
+}
+
+// ── MAP ANIMATION LOOP ────────────────────────────────────────────────────────
+
+function mapLoop() {
+  const canvas = document.getElementById('mapCanvas');
+  if (document.getElementById('screen-map').style.display !== 'none') {
+    drawMap(canvas, current, sharkX);
+  }
+  requestAnimationFrame(mapLoop);
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+
+initStars();
+requestAnimationFrame(mapLoop);
+</script>
 </body>
 </html>
